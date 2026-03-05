@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprenda el Alfabeto Hebreo - 6 Semanas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #e8f4f8 0%, #ffffff 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, #0066cc 0%, #004499 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 5px solid #003366;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+        
+        /* NAVIGATION */
+        nav {
+            background: #f8f9fa;
+            padding: 0;
+            border-bottom: 2px solid #0066cc;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        nav li {
+            margin: 0;
+        }
+        
+        nav a {
+            display: block;
+            padding: 12px 20px;
+            color: #0066cc;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        nav a:hover {
+            background: #e8f4f8;
+            border-bottom-color: #0066cc;
+        }
+        
+        nav a.active {
+            background: #0066cc;
+            color: white;
+            border-bottom-color: #003366;
+        }
+        
+        /* MAIN CONTENT */
+        .content {
+            padding: 40px 30px;
+        }
+        
+        .activity {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        .activity.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .activity h2 {
+            color: #0066cc;
+            font-size: 2em;
+            margin-bottom: 10px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #0066cc;
+        }
+        
+        .activity-meta {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 0.95em;
+        }
+        
+        /* BOXES */
+        .tip-box, .example-box, .exercise-box, .answer-box {
+            margin: 20px 0;
+            padding: 20px;
+            border-left: 5px solid;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+        
+        .tip-box {
+            border-left-color: #0066cc;
+            background-color: #e8f4f8;
+        }
+        
+        .tip-box strong {
+            color: #0066cc;
+        }
+        
+        .example-box {
+            border-left-color: #ffc107;
+            background-color: #fff9e6;
+        }
+        
+        .example-box strong {
+            color: #ff8800;
+        }
+        
+        .exercise-box {
+            border-left-color: #28a745;
+            background-color: #e8f5e9;
+        }
+        
+        .exercise-box strong {
+            color: #28a745;
+        }
+        
+        .answer-box {
+            border-left-color: #dc3545;
+            background-color: #ffebee;
+            display: none;
+        }
+        
+        .answer-box.show {
+            display: block;
+        }
+        
+        .answer-box strong {
+            color: #dc3545;
+        }
+        
+        /* TABLES */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        table thead {
+            background: linear-gradient(135deg, #0066cc 0%, #004499 100%);
+            color: white;
+        }
+        
+        table th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            border: 1px solid #0066cc;
+        }
+        
+        table td {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+        }
+        
+        table tbody tr:nth-child(odd) {
+            background-color: #f8f9fa;
+        }
+        
+        table tbody tr:hover {
+            background-color: #e8f4f8;
+        }
+        
+        .hebrew-text {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #0066cc;
+            direction: rtl;
+            unicode-bidi: bidi-override;
+            font-family: 'Times New Roman', serif;
+        }
+        
+        .transcription {
+            font-size: 0.9em;
+            color: #666;
+            font-style: italic;
+        }
+        
+        /* BUTTONS */
+        button {
+            background: #0066cc;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            margin: 5px 5px 5px 0;
+            transition: all 0.3s;
+        }
+        
+        button:hover {
+            background: #004499;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 102, 204, 0.3);
+        }
+        
+        button.show-answers {
+            background: #28a745;
+        }
+        
+        button.show-answers:hover {
+            background: #218838;
+        }
+        
+        /* GRID FOR LETTERS */
+        .letter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .letter-card {
+            background: linear-gradient(135deg, #e8f4f8 0%, #f0f8ff 100%);
+            border: 2px solid #0066cc;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .letter-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 102, 204, 0.2);
+            border-color: #004499;
+        }
+        
+        .letter-large {
+            font-size: 2.5em;
+            color: #0066cc;
+            margin: 10px 0;
+            font-weight: bold;
+            direction: rtl;
+            unicode-bidi: bidi-override;
+            font-family: 'Times New Roman', serif;
+        }
+        
+        .letter-name {
+            font-weight: bold;
+            color: #333;
+            margin: 10px 0;
+        }
+        
+        .letter-sound {
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        /* FORMS */
+        .form-group {
+            margin: 15px 0;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        input[type="text"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #0066cc;
+            box-shadow: 0 0 5px rgba(0, 102, 204, 0.3);
+        }
+        
+        /* FOOTER */
+        footer {
+            background: #f8f9fa;
+            padding: 30px;
+            text-align: center;
+            color: #666;
+            border-top: 2px solid #ddd;
+        }
+        
+        .resources {
+            margin-top: 20px;
+            text-align: left;
+        }
+        
+        .resources h3 {
+            color: #0066cc;
+            margin-bottom: 10px;
+        }
+        
+        .resources ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .resources li {
+            padding: 5px 0;
+            color: #666;
+        }
+        
+        .resources li:before {
+            content: "▸ ";
+            color: #0066cc;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            .content {
+                padding: 20px 15px;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav a {
+                border-bottom: none;
+                border-right: 3px solid transparent;
+            }
+            
+            nav a:hover {
+                border-right-color: #0066cc;
+                border-bottom: none;
+            }
+            
+            .letter-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            table {
+                font-size: 0.9em;
+            }
+            
+            table th, table td {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <header>
+            <h1>¡Aprenda el Alfabeto Hebreo en 6 Semanas!</h1>
+            <p>Una guía completa para dominar las consonantes hebreas</p>
+        </header>
+        
+        <!-- NAVIGATION -->
+        <nav>
+            <ul>
+                <li><a href="#intro" class="nav-link active" data-activity="intro">Introducción</a></li>
+                <li><a href="#semana1" class="nav-link" data-activity="semana1">Semana 1: Impresa</a></li>
+                <li><a href="#semana2" class="nav-link" data-activity="semana2">Semana 2: Cursiva</a></li>
+                <li><a href="#semana3" class="nav-link" data-activity="semana3">Semana 3: Letras Finales</a></li>
+                <li><a href="#semana4" class="nav-link" data-activity="semana4">Semana 4: Sonidos Especiales</a></li>
+                <li><a href="#semana5" class="nav-link" data-activity="semana5">Semana 5: Caligrafía</a></li>
+                <li><a href="#semana6" class="nav-link" data-activity="semana6">Semana 6: Primeras Palabras</a></li>
+            </ul>
+        </nav>
+        
+        <!-- MAIN CONTENT -->
+        <div class="content">
+            
+            <!-- INTRODUCCIÓN -->
+            <div id="intro" class="activity active">
+                <h2>📖 Introducción al Alfabeto Hebreo</h2>
+                <div class="activity-meta">Comience aquí: Conozca los 22 sonidos consonánticos del hebreo</div>
+                
+                <p>El hebreo es uno de los idiomas más antiguos del mundo y es la lengua sagrada de la Biblia hebrea (Tanaj). El alfabeto hebreo tiene 22 consonantes y se escribe de derecha a izquierda.</p>
+                
+                <div class="tip-box">
+                    <strong>💡 Consejo importante:</strong> En hebreo antiguo, no se escribían las vocales. Más adelante aprenderá el sistema de vocales (nequdot), pero primero dominaremos las consonantes.
+                </div>
+                
+                <h3 style="color: #0066cc; margin-top: 30px; margin-bottom: 15px;">Los 22 Sonidos Consonánticos</h3>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nº</th>
+                            <th>Letra</th>
+                            <th>Nombre</th>
+                            <th>Transliteración</th>
+                            <th>Sonido Aproximado</th>
+                            <th>Ejemplo en Hebreo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td class="hebrew-text">א</td>
+                            <td>Alef</td>
+                            <td>A</td>
+                            <td>Gutural (silencioso o glottal)</td>
+                            <td><span class="hebrew-text">אב</span> (padre)</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td class="hebrew-text">ב</td>
+                            <td>Bet / Vet</td>
+                            <td>B / V</td>
+                            <td>B como en "boca" / V como en "vino"</td>
+                            <td><span class="hebrew-text">בן</span> (hijo)</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td class="hebrew-text">ג</td>
+                            <td>Gimel</td>
+                            <td>G</td>
+                            <td>G como en "gato"</td>
+                            <td><span class="hebrew-text">גג</span> (techo)</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td class="hebrew-text">ד</td>
+                            <td>Dalet</td>
+                            <td>D</td>
+                            <td>D como en "día"</td>
+                            <td><span class="hebrew-text">דד</span></td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td class="hebrew-text">ה</td>
+                            <td>He</td>
+                            <td>H</td>
+                            <td>H como en "hola"</td>
+                            <td><span class="hebrew-text">הם</span> (ellos)</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td class="hebrew-text">ו</td>
+                            <td>Vav</td>
+                            <td>V</td>
+                            <td>V como en "vino" (o W/U)</td>
+                            <td><span class="hebrew-text">ויין</span> (y vino)</td>
+                        </tr>
+                        <tr>
+                            <td>7</td>
+                            <td class="hebrew-text">ז</td>
+                            <td>Zayin</td>
+                            <td>Z</td>
+                            <td>Z como en "zona"</td>
+                            <td><span class="hebrew-text">זהב</span> (oro)</td>
+                        </tr>
+                        <tr>
+                            <td>8</td>
+                            <td class="hebrew-text">ח</td>
+                            <td>Het</td>
+                            <td>CH</td>
+                            <td>CH gutural (como en "jota" españ.)</td>
+                            <td><span class="hebrew-text">חם</span> (caliente)</td>
+                        </tr>
+                        <tr>
+                            <td>9</td>
+                            <td class="hebrew-text">ט</td>
+                            <td>Tet</td>
+                            <td>T</td>
+                            <td>T enfatizado</td>
+                            <td><span class="hebrew-text">טוב</span> (bueno)</td>
+                        </tr>
+                        <tr>
+                            <td>10</td>
+                            <td class="hebrew-text">י</td>
+                            <td>Yod</td>
+                            <td>Y</td>
+                            <td>Y como en "yema"</td>
+                            <td><span class="hebrew-text">יד</span> (mano)</td>
+                        </tr>
+                        <tr>
+                            <td>11</td>
+                            <td class="hebrew-text">כ</td>
+                            <td>Kaf / Khaf</td>
+                            <td>K / KH</td>
+                            <td>K como en "casa" / KH como en "jota"</td>
+                            <td><span class="hebrew-text">כל</span> (todo)</td>
+                        </tr>
+                        <tr>
+                            <td>12</td>
+                            <td class="hebrew-text">ל</td>
+                            <td>Lamed</td>
+                            <td>L</td>
+                            <td>L como en "libro"</td>
+                            <td><span class="hebrew-text">לב</span> (corazón)</td>
+                        </tr>
+                        <tr>
+                            <td>13</td>
+                            <td class="hebrew-text">מ</td>
+                            <td>Mem</td>
+                            <td>M</td>
+                            <td>M como en "mesa"</td>
+                            <td><span class="hebrew-text">מים</span> (agua)</td>
+                        </tr>
+                        <tr>
+                            <td>14</td>
+                            <td class="hebrew-text">נ</td>
+                            <td>Nun</td>
+                            <td>N</td>
+                            <td>N como en "noche"</td>
+                            <td><span class="hebrew-text">נום</span> (dormir)</td>
+                        </tr>
+                        <tr>
+                            <td>15</td>
+                            <td class="hebrew-text">ס</td>
+                            <td>Samekh</td>
+                            <td>S</td>
+                            <td>S como en "sol"</td>
+                            <td><span class="hebrew-text">סוס</span> (caballo)</td>
+                        </tr>
+                        <tr>
+                            <td>16</td>
+                            <td class="hebrew-text">ע</td>
+                            <td>Ayin</td>
+                            <td>A</td>
+                            <td>Gutural profundo (sin equivalente exacto)</td>
+                            <td><span class="hebrew-text">עם</span> (pueblo)</td>
+                        </tr>
+                        <tr>
+                            <td>17</td>
+                            <td class="hebrew-text">פ</td>
+                            <td>Pe / Fe</td>
+                            <td>P / F</td>
+                            <td>P como en "padre" / F como en "fondo"</td>
+                            <td><span class="hebrew-text">פן</span> (esquina)</td>
+                        </tr>
+                        <tr>
+                            <td>18</td>
+                            <td class="hebrew-text">צ</td>
+                            <td>Tsadi</td>
+                            <td>TS</td>
+                            <td>TS como en "gracias"</td>
+                            <td><span class="hebrew-text">צדיק</span> (justo)</td>
+                        </tr>
+                        <tr>
+                            <td>19</td>
+                            <td class="hebrew-text">ק</td>
+                            <td>Qof</td>
+                            <td>Q</td>
+                            <td>Q gutural profunda</td>
+                            <td><span class="hebrew-text">קול</span> (voz)</td>
+                        </tr>
+                        <tr>
+                            <td>20</td>
+                            <td class="hebrew-text">ר</td>
+                            <td>Resh</td>
+                            <td>R</td>
+                            <td>R suave (cerca de una D)</td>
+                            <td><span class="hebrew-text">ראש</span> (cabeza)</td>
+                        </tr>
+                        <tr>
+                            <td>21</td>
+                            <td class="hebrew-text">ש</td>
+                            <td>Shin / Sin</td>
+                            <td>SH / S</td>
+                            <td>SH como en "show" / S como en "sol"</td>
+                            <td><span class="hebrew-text">שם</span> (nombre)</td>
+                        </tr>
+                        <tr>
+                            <td>22</td>
+                            <td class="hebrew-text">ת</td>
+                            <td>Tav</td>
+                            <td>T</td>
+                            <td>T como en "toma"</td>
+                            <td><span class="hebrew-text">תוך</span> (dentro)</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="example-box">
+                    <strong>📌 Nota importante sobre el Nombre de Dios:</strong><br>
+                    El Nombre Divino (יהוה - YHVH/Yud-He-Vav-He) está escrito en la Biblia hebrea pero nunca se pronuncia. En su lugar, los judíos leen "Adonai" (אדני - "Señor"). En textos académicos, a menudo se transcribe como "Yahweh" o simplemente como "el Señor".
+                </div>
+                
+                <div class="tip-box">
+                    <strong>💡 Consejo de estudio:</strong> La mejor manera de aprender es escribir cada letra varias veces mientras dice su nombre en voz alta. Esto refuerza la memoria muscular y auditiva.
+                </div>
+            </div>
+            
+            <!-- SEMANA 1: FORMA IMPRESA -->
+            <div id="semana1" class="activity">
+                <h2>📝 Semana 1: Forma Impresa (כתב דפוס)</h2>
+                <div class="activity-meta">Aprenda a reconocer las 22 letras en su forma impresa estándar</div>
+                
+                <p>La forma impresa (o "print") es la que normalmente se usa en libros y textos modernos. Esta es la forma más común que encontrará al leer hebreo.</p>
+                
+                <div class="tip-box">
+                    <strong>💡 Consejo:</strong> Observe cómo cada letra tiene su propia forma distintiva. Algunas parecen símbolos, pero con la práctica, las reconocerá al instante.
+                </div>
+                
+                <h3 style="color: #0066cc; margin-top: 30px; margin-bottom: 15px;">Grupo 1: Primeras Letras (א - ה)</h3>
+                
+                <div class="letter-grid">
+                    <div class="letter-card">
+                        <div class="letter-large">א</div>
+                        <div class="letter-name">Alef (1)</div>
+                        <div class="letter-sound">Gutural / Silencioso</div>
+                        <div class="transcription">A</div>
+                    </div>
+                    <div class="letter-card">
+                        <div class="letter-large">ב</div>
+                        <div class="letter-name">Bet / Vet (2)</div>
+                        <div class="letter-sound">B / V</div>
+                        <div class="transcription">B o V</div>
+                    </div>
+                    <div class="letter-card">
+                        <div class="letter-large">ג</div>
+                        <div class="letter-name">Gimel (3)</div>
+                        <div class="letter-sound">G fuerte</div>
+                        <div class="transcription">G</div>
+                    </div>
+                    <div class="letter-card">
+                        <div class="letter-large">ד</div>
+                        <div class="letter-name">Dalet (4)</div>
+                        <div class="letter-sound">D</div>
+                        <div class="transcription">D</div>
+                    </div>
+                    <div class="letter-card">
+                        <div class="letter-large">ה</div>
+                        <div class="letter-name">He (5)</div>
+                        <div class="letter-sound">H suave</div>
+                        <div class="transcription">H</div>
+                    </div>
+                </div>
+                
+                <h3 style="color: #0066cc; margin-top: 30px; margin-bottom: 15px;">Grupo 2: Letras Medias (ו - ל)</h3>
+                
+                <div class="letter-grid">
+                    <div class="letter-card">
+                        <div class="letter-large">ו</div>
+                        <div class="letter-name">Vav (6)</div>
+                        <div class="letter-sound">V / W / U</div>
+                        <div class="transcription">V</div>
+                    </div>
+                    <div class="letter-card">
+                        <div class="letter-large">ז</div>
+                        <div class="letter-name">Zayin (7)</div>
+                        <div class="letter-sound">Z</div>
+                        <div class="transcription">Z</div>
+                    </div>
+                    <div class="letter-card">
+                        <div class="letter-large">ח</div>
+                        <div class="letter-name">Het (8)</div>
+                        <div class="letter-sound">CH gutural</div>
+                        <div class="transcription">CH</div>
+                    </div>
+                    <div class="letter-card">
+                        <div class="letter-large">ט</div>
+                        <div class="letter-name">Tet (9)</div>
+                        <div class="letter-sound">T fuerte</div>
+                        <div class="transcription">T</div>
+                    </div>
+                    <div class="letter-card">
+                        <div class="letter-large">י</div>
+                        <div class="letter-name">Yod (10)</div>
+                        <div class="letter-sound">Y</div>
+                        <div class="transcription">Y</div>
+                    </div>
+                    <div class="letter-card">
+                        <div class="letter-large">כ</div>
+                        <div class="letter-name">Kaf / Khaf (11)</div>
+                        <div class="letter-sound">K / CH</div>
+                        <div class="transcription">K / KH</div>
+                    </div>
+                    <div class="letter-card">
+                        <div class="letter-large">ל</div>
+                        <div class="letter-name">Lamed (12)</div>
+                        <div class="letter-sound">L</div>
+                        <div class="transcription">L</div>
+                    </div>
+                </div>
+                
+                <h3 style="color: #0066cc; margin-top: 30px; margin-bottom: 15px;">Grupo 3: Letras Finales (מ - ץ)</h3>
+                
+                <div class="letter-grid">
+                    <div class="letter-card">
+                        <div class="letter-large">מ</div>
+                        <div class="letter-name">Mem (13)</div>
+                        <div class="letter-sound">M</div>
+                        <div class="transcription">M</div>
+                    </div>
+                    <div class="letter-card">
+                        <div class="letter-large">נ</div>
+                        <div class="letter-name">Nun (14)</div>
+                        <div class="letter-sound">N</div>
+                        <div class="transcription">N</div>
+                    </div>
+                    <div class="letter-card">
+                        <div class="letter-large">ס</div>
+                        <div class="letter-name">Samekh (15)</div>
+                        <div class="letter-sound">S</div>
+                        <div class="transcription">S</div>
+                    </div>
+                    <div class="letter-card">
+                        <div class="letter-large">ע</div>
+                        <div class="letter-name">Ayin (16)</div>
+                        <div class="letter-sound">Gutural profundo</div>
+                        <div class="transcription">A</div>
+                    </div>
+                    <div class="letter-card">
+                        <div class="letter-large">פ</div>
+                        <div class="letter-name">Pe / Fe (17)</div>
+                        <div class="letter-sound">P / F</div>
+                        <div class="transcription">P / F</div>
+                    </div>
+                    <div class="letter-card">
+                        <div class="letter-large">צ</div>
+                        <div class="letter-name">Tsadi (18)</div>
+                        <div class="letter-sound">TS</div>
+                        <div class="transcription">TS</div>
+                    </div>
+                </div>
+                
+                <h3 style="color: #0066cc; margin-top: 30px; margin-bottom: 15px;">Grupo 4: Últimas Letras (ק - ת)</h3>
+                
+                <div class="letter-grid">
+                    <div class="letter-card">
+                        <div class="letter-large">ק</div>
+                        <div class="letter-name">Qof (19)</div>
+                        <div class="letter-sound">Q gutural</div>
+                        <div class="transcription">Q</div>
+                    </div>
+                    <div class="letter-card">
+                        <div class="letter-large">ר</div>
+                        <div class="letter-name">Resh (20)</div>
+                        <div class="letter-sound">R suave</div>
+                        <div class="transcription">R</div>
+                    </div>
+                    <div class="letter-card">
+                        <div class="letter-large">ש</div>
+                        <div class="letter-name">Shin / Sin (21)</div>
+                        <div class="letter-sound">SH / S</div>
+                        <div class="transcription">SH / S</div>
+                    </div>
+                    <div class="letter-card">
+                        <div class="letter-large">ת</div>
+                        <div class="letter-name">Tav (22)</div>
+                        <div class="letter-sound">T</div>
+                        <div class="transcription">T</div>
+                    </div>
+                </div>
+                
+                <h3 style="color: #0066cc; margin-top: 30px; margin-bottom: 15px;">Ejercicio de Reconocimiento Semana 1</h3>
+                
+                <div class="exercise-box">
+                    <strong>✏️ Ejercicio 1: Identificación de Letras</strong><br><br>
+                    Mire las siguientes letras hebreas e identifique su nombre y transliteración. Escriba sus respuestas en el campo de texto.
+                    <div class="form-group" style="margin-top: 15px;">
+                        <p><strong>Letra: <span class="hebrew-text">ג</span> - ?</strong></p>
+                        <input type="text" id="ex1_1" placeholder="Ingrese el nombre de la letra">
+                    </div>
+                    <div class="form-group">
+                        <p><strong>Letra: <span class="hebrew-text">ם</span> - ?</strong></p>
+                        <input type="text" id="ex1_2" placeholder="Ingrese el nombre de la letra">
+                    </div>
+                    <div class="form-group">
+                        <p><strong>Letra: <span class="hebrew-text">ש</span> - ?</strong></p>
+                        <input type="text" id="ex1_3" placeholder="Ingrese el nombre de la letra">
+                    </div>
+                    <button onclick="toggleAnswerBox('answer1')">Ver Respuestas</button>
+                </div>
+                
+                <div class="answer-box" id="answer1">
+                    <strong>✓ Respuestas Correctas:</strong><br>
+                    1. <span class="hebrew-text">ג</span> = Gimel (G)<br>
+                    2. <span class="hebrew-text">ם</span> = Mem final (M)<br>
+                    3. <span class="hebrew-text">ש</span> = Shin (SH / S)
+                </div>
+            </div>
+            
+            <!-- SEMANA 2: FORMA CURSIVA -->
+            <div id="semana2" class="activity">
+                <h2>✍️ Semana 2: Forma Cursiva (כתב יד)</h2>
+                <div class="activity-meta">Conozca cómo se escriben las letras hebreas a mano</div>
+                
+                <p>La forma cursiva o "script" es cómo los judíos escriben a mano el hebreo. Es más fluida y elegante que la forma impresa. Aunque basada en los mismos caracteres, algunas letras se ven notablemente diferentes.</p>
+                
+                <div class="tip-box">
+                    <strong>💡 Consejo importante:</strong> Las formas cursivas varían según la región y el escriba. Las que se presentan aquí son los estándares más comunes.
+                </div>
+                
+                <h3 style="color: #0066cc; margin-top: 30px; margin-bottom: 15px;">Comparación: Impresa vs. Cursiva</h3>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Impresa (כתב דפוס)</th>
+                            <th>Cursiva (כתב יד)</th>
+                            <th>Trans.</th>
+                            <th>Nota</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Alef</td>
+                            <td class="hebrew-text">א</td>
+                            <td class="hebrew-text">אַ</td>
+                            <td>A</td>
+                            <td>Similar en ambas formas</td>
+                        </tr>
+                        <tr>
+                            <td>Bet</td>
+                            <td class="hebrew-text">ב</td>
+                            <td class="hebrew-text">בּ</td>
+                            <td>B</td>
+                            <td>La cursiva puede ser más redondeada</td>
+                        </tr>
+                        <tr>
+                            <td>Gimel</td>
+                            <td class="hebrew-text">ג</td>
+                            <td class="hebrew-text">גּ</td>
+                            <td>G</td>
+                            <td>La cursiva tiene un gancho más pronunciado</td>
+                        </tr>
+                        <tr>
+                            <td>Dalet</td>
+                            <td class="hebrew-text">ד</td>
+                            <td class="hebrew-text">דּ</td>
+                            <td>D</td>
+                            <td>La cursiva puede ser más angular</td>
+                        </tr>
+                        <tr>
+                            <td>He</td>
+                            <td class="hebrew-text">ה</td>
+                            <td class="hebrew-text">הּ</td>
+                            <td>H</td>
+                            <td>Similar pero más fluida en cursiva</td>
+                        </tr>
+                        <tr>
+                            <td>Vav</td>
+                            <td class="hebrew-text">ו</td>
+                            <td class="hebrew-text">ו</td>
+                            <td>V</td>
+                            <td>Casi idéntica</td>
+                        </tr>
+                        <tr>
+                            <td>Zayin</td>
+                            <td class="hebrew-text">ז</td>
+                            <td class="hebrew-text">זּ</td>
+                            <td>Z</td>
+                            <td>La cursiva más fluida</td>
+                        </tr>
+                        <tr>
+                            <td>Het</td>
+                            <td class="hebrew-text">ח</td>
+                            <td class="hebrew-text">חּ</td>
+                            <td>CH</td>
+                            <td>Cambio más notable</td>
+                        </tr>
+                        <tr>
+                            <td>Tet</td>
+                            <td class="hebrew-text">ט</td>
+                            <td class="hebrew-text">טּ</td>
+                            <td>T</td>
+                            <td>La cursiva más elaborada</td>
+                        </tr>
+                        <tr>
+                            <td>Yod</td>
+                            <td class="hebrew-text">י</td>
+                            <td class="hebrew-text">י</td>
+                            <td>Y</td>
+                            <td>Prácticamente idéntica</td>
+                        </tr>
+                        <tr>
+                            <td>Kaf</td>
+                            <td class="hebrew-text">כ</td>
+                            <td class="hebrew-text">כּ</td>
+                            <td>K</td>
+                            <td>Cambio notable - más redondeada</td>
+                        </tr>
+                        <tr>
+                            <td>Lamed</td>
+                            <td class="hebrew-text">ל</td>
+                            <td class="hebrew-text">לּ</td>
+                            <td>L</td>
+                            <td>Característica línea ascendente</td>
+                        </tr>
+                        <tr>
+                            <td>Mem</td>
+                            <td class="hebrew-text">מ</td>
+                            <td class="hebrew-text">מּ</td>
+                            <td>M</td>
+                            <td>La cursiva es más abierta</td>
+                        </tr>
+                        <tr>
+                            <td>Nun</td>
+                            <td class="hebrew-text">נ</td>
+                            <td class="hebrew-text">נּ</td>
+                            <td>N</td>
+                            <td>Similar pero más angular en cursiva</td>
+                        </tr>
+                        <tr>
+                            <td>Samekh</td>
+                            <td class="hebrew-text">ס</td>
+                            <td class="hebrew-text">סּ</td>
+                            <td>S</td>
+                            <td>La cursiva más cerrada</td>
+                        </tr>
+                        <tr>
+                            <td>Ayin</td>
+                            <td class="hebrew-text">ע</td>
+                            <td class="hebrew-text">עּ</td>
+                            <td>A</td>
+                            <td>Cambia significativamente</td>
+                        </tr>
+                        <tr>
+                            <td>Pe</td>
+                            <td class="hebrew-text">פ</td>
+                            <td class="hebrew-text">פּ</td>
+                            <td>P</td>
+                            <td>La cursiva es más ornamental</td>
+                        </tr>
+                        <tr>
+                            <td>Tsadi</td>
+                            <td class="hebrew-text">צ</td>
+                            <td class="hebrew-text">צּ</td>
+                            <td>TS</td>
+                            <td>Cambio muy notable</td>
+                        </tr>
+                        <tr>
+                            <td>Qof</td>
+                            <td class="hebrew-text">ק</td>
+                            <td class="hebrew-text">קּ</td>
+                            <td>Q</td>
+                            <td>La cursiva más redonda</td>
+                        </tr>
+                        <tr>
+                            <td>Resh</td>
+                            <td class="hebrew-text">ר</td>
+                            <td class="hebrew-text">רּ</td>
+                            <td>R</td>
+                            <td>Similar con pequeñas variaciones</td>
+                        </tr>
+                        <tr>
+                            <td>Shin</td>
+                            <td class="hebrew-text">ש</td>
+                            <td class="hebrew-text">שּ</td>
+                            <td>SH</td>
+                            <td>La cursiva más fluida</td>
+                        </tr>
+                        <tr>
+                            <td>Tav</td>
+                            <td class="hebrew-text">ת</td>
+                            <td class="hebrew-text">תּ</td>
+                            <td>T</td>
+                            <td>La cursiva más angular</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="example-box">
+                    <strong>📌 Ejemplo de texto:</strong><br>
+                    Forma impresa: <span class="hebrew-text">שלום עולם</span> (Shalom Olam - "Hola Mundo")<br>
+                    Forma cursiva: <span class="hebrew-text">שלום עולם</span>
+                </div>
+                
+                <h3 style="color: #0066cc; margin-top: 30px; margin-bottom: 15px;">Ejercicio de Semana 2: Reconocer Cursiva</h3>
+                
+                <div class="exercise-box">
+                    <strong>✏️ Ejercicio 2: Distinguir Impresa de Cursiva</strong><br><br>
+                    Marque cuál es la forma impresa (P) y cuál es la forma cursiva (C):
+                    <div class="form-group" style="margin-top: 15px;">
+                        <p><strong>א vs. אַ : </strong> Primera es <input type="text" size="2"> Segunda es <input type="text" size="2"></p>
+                    </div>
+                    <div class="form-group">
+                        <p><strong>ח vs. חּ : </strong> Primera es <input type="text" size="2"> Segunda es <input type="text" size="2"></p>
+                    </div>
+                    <button onclick="toggleAnswerBox('answer2')">Ver Respuestas</button>
+                </div>
+                
+                <div class="answer-box" id="answer2">
+                    <strong>✓ Respuestas Correctas:</strong><br>
+                    1. א = Impresa (P), אַ = Cursiva (C)<br>
+                    2. ח = Impresa (P), חּ = Cursiva (C)
+                </div>
+            </div>
+            
+            <!-- SEMANA 3: LETRAS FINALES -->
+            <div id="semana3" class="activity">
+                <h2>🔚 Semana 3: Letras Finales (אותיות סופיות)</h2>
+                <div class="activity-meta">Aprenda que 5 letras cambian de forma al final de una palabra</div>
+                
+                <p>En hebreo, cinco letras tienen una forma especial cuando aparecen al final de una palabra. Esto se llama la forma "sofit" o "final". En el medio o al inicio de una palabra, se usan las formas regulares.</p>
+                
+                <div class="tip-box">
+                    <strong>💡 Consejo importante:</strong> Estas letras finales son muy importantes porque cambian la apariencia de las palabras. Aprenda a reconocerlas inmediatamente.
+                </div>
+                
+                <h3 style="color: #0066cc; margin-top: 30px; margin-bottom: 15px;">Las Cinco Letras Finales (הפ"נ צ"ם)</h3>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Letra</th>
+                            <th>Nombre</th>
+                            <th>Forma Regular</th>
+                            <th>Forma Final (Sofit)</th>
+                            <th>Trans.</th>
+                            <th>Ejemplo Completo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Kaf</td>
+                            <td class="hebrew-text">כ</td>
+                            <td class="hebrew-text">ך</td>
+                            <td>K</td>
+                            <td><span class="hebrew-text">לך</span> (laj - "a ti")</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Mem</td>
+                            <td class="hebrew-text">מ</td>
+                            <td class="hebrew-text">ם</td>
+                            <td>M</td>
+                            <td><span class="hebrew-text">מים</span> (mayim - "agua")</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Nun</td>
+                            <td class="hebrew-text">נ</td>
+                            <td class="hebrew-text">ן</td>
+                            <td>N</td>
+                            <td><span class="hebrew-text">בן</span> (ben - "hijo")</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>Pe (Fe)</td>
+                            <td class="hebrew-text">פ</td>
+                            <td class="hebrew-text">ף</td>
+                            <td>P / F</td>
+                            <td><span class="hebrew-text">לף</span> (staff - "palo")</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>Tsadi</td>
+                            <td class="hebrew-text">צ</td>
+                            <td class="hebrew-text">ץ</td>
+                            <td>TS</td>
+                            <td><span class="hebrew-text">עוץ</span> (otz - "consejo")</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3 style="color: #0066cc; margin-top: 30px; margin-bottom: 15px;">Análisis Detallado</h3>
+                
+                <div class="example-box">
+                    <strong>📌 Kaf (כ / ך):</strong><br>
+                    En medio de palabra: <span class="hebrew-text">כל</span> (kol - "todo")<br>
+                    Al final: <span class="hebrew-text">ملك</span> (melaj - "rey")<br>
+                    Nota: La forma final es más pequeña y más simple.
+                </div>
+                
+                <div class="example-box">
+                    <strong>📌 Mem (מ / ם):</strong><br>
+                    En medio: <span class="hebrew-text">מים</span> (mayim - "agua")<br>
+                    Al final: <span class="hebrew-text">שם</span> (shem - "nombre")<br>
+                    Nota: La forma final es más cerrada, casi como una caja.
+                </div>
+                
+                <div class="example-box">
+                    <strong>📌 Nun (נ / ן):</strong><br>
+                    En medio: <span class="hebrew-text">נום</span> (num - "dormir")<br>
+                    Al final: <span class="hebrew-text">בן</span> (ben - "hijo")<br>
+                    Nota: La forma final se parece a un bastón vertical.
+                </div>
+                
+                <div class="example-box">
+                    <strong>📌 Pe (פ / ף):</strong><br>
+                    En medio: <span class="hebrew-text">פן</span> (pan - "esquina")<br>
+                    Al final: <span class="hebrew-text">צף</span> (tsaf - "flotando")<br>
+                    Nota: La forma final es más simple, sin la parte superior abierta.
+                </div>
+                
+                <div class="example-box">
+                    <strong>📌 Tsadi (צ / ץ):</strong><br>
+                    En medio: <span class="hebrew-text">צדיק</span> (tsadik - "justo")<br>
+                    Al final: <span class="hebrew-text">חוץ</span> (chutz - "afuera")<br>
+                    Nota: La forma final tiene una cola más larga hacia abajo.
+                </div>
+                
+                <h3 style="color: #0066cc; margin-top: 30px; margin-bottom: 15px;">Ejercicio de Semana 3: Identificar Letras Finales</h3>
+                
+                <div class="exercise-box">
+                    <strong>✏️ Ejercicio 3: Reconocer Formas Finales</strong><br><br>
+                    Identifique cuál es la forma final en cada par:
+                    <div class="form-group" style="margin-top: 15px;">
+                        <p><strong>Kaf: ב <span class="hebrew-text">כ</span> o <span class="hebrew-text">ך</span> ? Respuesta: </strong> <input type="text" size="5"></p>
+                    </div>
+                    <div class="form-group">
+                        <p><strong>Mem: <span class="hebrew-text">מ</span> o <span class="hebrew-text">ם</span> ? (La segunda está al final de palabra)</strong></p>
+                        <input type="text" placeholder="Ingrese la forma final">
+                    </div>
+                    <div class="form-group">
+                        <p><strong>Nun: <span class="hebrew-text">נ</span> o <span class="hebrew-text">ן</span> ? (La segunda está al final)</strong></p>
+                        <input type="text" placeholder="Ingrese la forma final">
+                    </div>
+                    <button onclick="toggleAnswerBox('answer3')">Ver Respuestas</button>
+                </div>
+                
+                <div class="answer-box" id="answer3">
+                    <strong>✓ Respuestas Correctas:</strong><br>
+                    1. La forma final de Kaf es: <span class="hebrew-text">ך</span><br>
+                    2. La forma final de Mem es: <span class="hebrew-text">ם</span><br>
+                    3. La forma final de Nun es: <span class="hebrew-text">ן</span><br>
+                    4. La forma final de Pe es: <span class="hebrew-text">ף</span><br>
+                    5. La forma final de Tsadi es: <span class="hebrew-text">ץ</span>
+                </div>
+            </div>
+            
+            <!-- SEMANA 4: SONIDOS ESPECIALES -->
+            <div id="semana4" class="activity">
+                <h2>🔊 Semana 4: Sonidos Especiales y Variaciones</h2>
+                <div class="activity-meta">Domine las letras que cambian de sonido y los sonidos guturales</div>
+                
+                <p>Algunas letras hebreas tienen múltiples pronunciaciones dependiendo de su posición o de dónde provenga el hebreo (israelí, sefardí, asquenazí, etc.). También hay sonidos guturales que no existen en español.</p>
+                
+                <h3 style="color: #0066cc; margin-top: 30px; margin-bottom: 15px;">Letras Guturales (אחעה)</h3>
+                
+                <div class="tip-box">
+                    <strong>💡 Nota sobre guturales:</strong> Los sonidos guturales se producen desde el fondo de la garganta. No tienen equivalentes exactos en español, pero aquí damos aproximaciones.
+                </div>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Letra</th>
+                            <th>Nombre</th>
+                            <th>Sonido</th>
+                            <th>Descripción</th>
+                            <th>Ejemplo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="hebrew-text">א</td>
+                            <td>Alef</td>
+                            <td>A / Silencioso</td>
+                            <td>Oclusiva glotal. A menudo silencioso o muy suave. Indica el sonido vocálico que le sigue.</td>
+                            <td><span class="hebrew-text">אדם</span> (adam - "hombre")</td>
+                        </tr>
+                        <tr>
+                            <td class="hebrew-text">ח</td>
+                            <td>Het</td>
+                            <td>CH gutural</td>
+                            <td>Una J fuerte desde la garganta, como en la "jota" españ. No es la J francesa (zh).</td>
+                            <td><span class="hebrew-text">חם</span> (jam - "caliente")</td>
+                        </tr>
+                        <tr>
+                            <td class="hebrew-text">ע</td>
+                            <td>Ayin</td>
+                            <td>A / Gutural profundo</td>
+                            <td>Fricativa faríngea sonora. Se siente en la garganta. Algunos lo ignoran; otros hacen un sonido gutural fuerte.</td>
+                            <td><span class="hebrew-text">עם</span> (am - "pueblo")</td>
+                        </tr>
+                        <tr>
+                            <td class="hebrew-text">ה</td>
+                            <td>He</td>
+                            <td>H suave</td>
+                            <td>Una H suave. Cuando está al final de palabra, a menudo es casi muda.</td>
+                            <td><span class="hebrew-text">הוא</span> (hu - "él")</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3 style="color: #0066cc; margin-top: 30px; margin-bottom: 15px;">Begadkefat (בדגכפת) - Letras que Cambian de Sonido</h3>
+                
+                <div class="tip-box">
+                    <strong>💡 Regla Begadkefat:</strong> Estos seis sonidos se duplican (tenían un punto/dagesh en forma antigua) cuando aparecían después de una vocal o al inicio de palabra, haciéndolos oclusivos; en otros lugares se fricativizan.
+                </div>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Letra</th>
+                            <th>Nombre</th>
+                            <th>Sonido Fuerte (con dagesh)</th>
+                            <th>Sonido Suave (sin dagesh)</th>
+                            <th>Ejemplos</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="hebrew-text">ב</td>
+                            <td>Bet</td>
+                            <td>B como en "boca"</td>
+                            <td>V como en "vino"</td>
+                            <td><span class="hebrew-text">ביב</span> (Bib) vs. <span class="hebrew-text">בו</span> (bu)</td>
+                        </tr>
+                        <tr>
+                            <td class="hebrew-text">ג</td>
+                            <td>Gimel</td>
+                            <td>G como en "gato"</td>
+                            <td>Como una G suave (rara)</td>
+                            <td><span class="hebrew-text">גן</span> (gan - "jardín")</td>
+                        </tr>
+                        <tr>
+                            <td class="hebrew-text">ד</td>
+                            <td>Dalet</td>
+                            <td>D como en "día"</td>
+                            <td>DH (casi como TH en "the")</td>
+                            <td><span class="hebrew-text">דבר</span> (davar - "palabra")</td>
+                        </tr>
+                        <tr>
+                            <td class="hebrew-text">כ</td>
+                            <td>Kaf</td>
+                            <td>K como en "casa"</td>
+                            <td>CH como en "jota"</td>
+                            <td><span class="hebrew-text">כל</span> (kal - "todo")</td>
+                        </tr>
+                        <tr>
+                            <td class="hebrew-text">פ</td>
+                            <td>Pe</td>
+                            <td>P como en "padre"</td>
+                            <td>F como en "fondo"</td>
+                            <td><span class="hebrew-text">פן</span> (pan - "esquina")</td>
+                        </tr>
+                        <tr>
+                            <td class="hebrew-text">ת</td>
+                            <td>Tav</td>
+                            <td>T como en "toma"</td>
+                            <td>TH como en "that" (suave)</td>
+                            <td><span class="hebrew-text">תוך</span> (toj - "dentro")</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3 style="color: #0066cc; margin-top: 30px; margin-bottom: 15px;">Otros Sonidos Especiales</h3>
+                
+                <div class="example-box">
+                    <strong>📌 Shin vs. Sin:</strong><br>
+                    La letra <span class="hebrew-text">ש</span> (Shin) normalmente se pronuncia "SH" (como en "show").<br>
+                    Pero con un punto a la izquierda (equivale a <span class="hebrew-text">ס</span>), se pronuncia "S" (como en "sol"), y se llama "Sin".
+                </div>
+                
+                <div class="example-box">
+                    <strong>📌 Yod (י) y Vav (ו) como Semi-Vocales:</strong><br>
+                    Estas letras a menudo actúan como vocales o semi-vocales, especialmente cuando albergan un punto vocálico (shinuim).<br>
+                    Yod = I / E, Vav = O / U / OI
+                </div>
+                
+                <div class="example-box">
+                    <strong>📌 Pronunciación Variable de Tsadi (צ):</strong><br>
+                    En hebreo moderno (israelí): TS como en "gracias"<br>
+                    En hebreo antiguo/bíblico: Puede aproximarse a una S enfatizada
+                </div>
+                
+                <h3 style="color: #0066cc; margin-top: 30px; margin-bottom: 15px;">Ejercicio de Semana 4: Pronunciación Correcta</h3>
+                
+                <div class="exercise-box">
+                    <strong>✏️ Ejercicio 4: Identificar Sonidos Especiales</strong><br><br>
+                    Diga qué tipo de sonido es cada letra (Gutural, Begadkefat, Regular, etc.):
+                    <div class="form-group" style="margin-top: 15px;">
+                        <p><strong><span class="hebrew-text">ע</span> (Ayin) - Tipo de sonido: </strong><input type="text" placeholder="ej: Gutural"></p>
+                    </div>
+                    <div class="form-group">
+                        <p><strong><span class="hebrew-text">כ</span> (Kaf) - ¿Qué dos sonidos puede tener? </strong><input type="text" placeholder="ej: K o KH"></p>
+                    </div>
+                    <div class="form-group">
+                        <p><strong>¿Cuáles son las 4 letras guturales? </strong><input type="text" placeholder="Ingrese en hebreo o nombre"></p>
+                    </div>
+                    <button onclick="toggleAnswerBox('answer4')">Ver Respuestas</button>
+                </div>
+                
+                <div class="answer-box" id="answer4">
+                    <strong>✓ Respuestas Correctas:</strong><br>
+                    1. <span class="hebrew-text">ע</span> (Ayin) es un sonido Gutural<br>
+                    2. <span class="hebrew-text">כ</span> (Kaf) puede ser K (fuerte) o KH (suave)<br>
+                    3. Las 4 letras guturales son: א (Alef), ח (Het), ע (Ayin), ה (He)
+                </div>
+            </div>
+            
+            <!-- SEMANA 5: CALIGRAFÍA Y EJERCICIOS -->
+            <div id="semana5" class="activity">
+                <h2>✨ Semana 5: Caligrafía y Ejercicios de Escritura</h2>
+                <div class="activity-meta">Practique reconocimiento de letras y ejercicios de escritura manual</div>
+                
+                <p>Esta semana se enfoca en desarrollar su capacidad de reconocer letras rápidamente y escribirlas correctamente. La repetición y la práctica son clave para la retención.</p>
+                
+                <h3 style="color: #0066cc; margin-top: 30px; margin-bottom: 15px;">Ejercicio 1: Coincidencia de Letras</h3>
+                
+                <div class="exercise-box">
+                    <strong>✏️ Ejercicio 5A: Coincidencia Visual</strong><br><br>
+                    Une cada letra con su nombre correcto:
+                    <div class="form-group" style="margin-top: 15px;">
+                        <p><strong><span class="hebrew-text">ט</span> ↔ ?</strong> <input type="text" placeholder="Nombre de la letra"></p>
+                    </div>
+                    <div class="form-group">
+                        <p><strong><span class="hebrew-text">צ</span> ↔ ?</strong> <input type="text" placeholder="Nombre de la letra"></p>
+                    </div>
+                    <div class="form-group">
+                        <p><strong><span class="hebrew-text">מ</span> ↔ ?</strong> <input type="text" placeholder="Nombre de la letra"></p>
+                    </div>
+                    <div class="form-group">
+                        <p><strong><span class="hebrew-text">ש</span> ↔ ?</strong> <input type="text" placeholder="Nombre de la letra"></p>
+                    </div>
+                    <div class="form-group">
+                        <p><strong><span class="hebrew-text">ר</span> ↔ ?</strong> <input type="text" placeholder="Nombre de la letra"></p>
+                    </div>
+                    <button onclick="toggleAnswerBox('answer5a')">Ver Respuestas</button>
+                </div>
+                
+                <div class="answer-box" id="answer5a">
+                    <strong>✓ Respuestas Correctas:</strong><br>
+                    1. <span class="hebrew-text">ט</span> = Tet<br>
+                    2. <span class="hebrew-text">צ</span> = Tsadi<br>
+                    3. <span class="hebrew-text">מ</span> = Mem<br>
+                    4. <span class="hebrew-text">ש</span> = Shin<br>
+                    5. <span class="hebrew-text">ר</span> = Resh
+                </div>
+                
+                <h3 style="color: #0066cc; margin-top: 30px; margin-bottom: 15px;">Ejercicio 2: Secuencia de Escritura</h3>
+                
+                <div class="exercise-box">
+                    <strong>✏️ Ejercicio 5B: Ordene las Letras</strong><br><br>
+                    Escriba las letras en orden alfabético hebreo:
+                    <div class="form-group" style="margin-top: 15px;">
+                        <p>Dadas estas letras: <span class="hebrew-text">י ט ל ה</span></p>
+                        <p>Ordénelas alfabéticamente (puede usar transliteraciones): <input type="text" placeholder="ej: Alef, Bet, Gimel..."></p>
+                    </div>
+                    <button onclick="toggleAnswerBox('answer5b')">Ver Respuestas</button>
+                </div>
+                
+                <div class="answer-box" id="answer5b">
+                    <strong>✓ Respuesta Correcta:</strong><br>
+                    Orden alfabético: He (ה), Tet (ט), Yod (י), Lamed (ל)
+                </div>
+                
+                <h3 style="color: #0066cc; margin-top: 30px; margin-bottom: 15px;">Ejercicio 3: Trazado de Letras</h3>
+                
+                <div class="exercise-box">
+                    <strong>✏️ Ejercicio 5C: Repita Cada Letra 5 Veces</strong><br><br>
+                    Escriba cada una de estas letras cinco veces, pronunciando su nombre mientras escribe:
+                    <div class="form-group" style="margin-top: 15px;">
+                        <p><strong>Alef (א):</strong> ___ ___ ___ ___ ___</p>
+                    </div>
+                    <div class="form-group">
+                        <p><strong>Bet (ב):</strong> ___ ___ ___ ___ ___</p>
+                    </div>
+                    <div class="form-group">
+                        <p><strong>Gimel (ג):</strong> ___ ___ ___ ___ ___</p>
+                    </div>
+                    <div class="form-group">
+                        <p><strong>Shin (ש):</strong> ___ ___ ___ ___ ___</p>
+                    </div>
+                    <div class="form-group">
+                        <p><strong>Tav (ת):</strong> ___ ___ ___ ___ ___</p>
+                    </div>
+                    <button class="show-answers" onclick="alert('Este ejercicio es para práctica manual. Verifique que sus letras sean legibles y similares al modelo.')">Enviar Ejercicio</button>
+                </div>
+                
+                <div class="tip-box">
+                    <strong>💡 Consejo para escribir:</strong> Use papel pautado o descargue plantillas hebreas en línea. Escriba con cuidado, observando el tamaño y la forma de cada letra. La práctica diaria (15-20 minutos) es más efectiva que sesiones largas ocasionales.
+                </div>
+            </div>
+            
+            <!-- SEMANA 6: PRIMERAS PALABRAS -->
+            <div id="semana6" class="activity">
+                <h2>🎉 Semana 6: Primeras Palabras Hebreas</h2>
+                <div class="activity-meta">¡Lea sus primeras palabras en hebreo!</div>
+                
+                <p>¡Felicidades! Ha dominado el alfabeto hebreo. Ahora puede leer palabras hebreas reales. Aquí están algunas palabras simples y comunes para practicar.</p>
+                
+                <div class="tip-box">
+                    <strong>🎯 Objetivo:</strong> Lea cada palabra en voz alta varias veces. Intente recordar el sonido de cada letra y cómo se combinan.
+                </div>
+                
+                <h3 style="color: #0066cc; margin-top: 30px; margin-bottom: 15px;">Palabras Simples de 2-3 Letras</h3>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Hebreo</th>
+                            <th>Transliteración</th>
+                            <th>Pronunciación</th>
+                            <th>Significado</th>
+                            <th>Letras que Usa</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="hebrew-text">אב</td>
+                            <td>Ab</td>
+                            <td>Ahv</td>
+                            <td>Padre</td>
+                            <td>Alef (א) + Bet (ב)</td>
+                        </tr>
+                        <tr>
+                            <td class="hebrew-text">אם</td>
+                            <td>Em</td>
+                            <td>Ehm</td>
+                            <td>Madre</td>
+                            <td>Alef (א) + Mem (מ)</td>
+                        </tr>
+                        <tr>
+                            <td class="hebrew-text">בן</td>
+                            <td>Ben</td>
+                            <td>Behn</td>
+                            <td>Hijo</td>
+                            <td>Bet (ב) + Nun (נ)</td>
+                        </tr>
+                        <tr>
+                            <td class="hebrew-text">בת</td>
+                            <td>Bat</td>
+                            <td>Baht</td>
+                            <td>Hija</td>
+                            <td>Bet (ב) + Tav (ת)</td>
+                        </tr>
+                        <tr>
+                            <td class="hebrew-text">יד</td>
+                            <td>Yad</td>
+                            <td>Yahd</td>
+                            <td>Mano</td>
+                            <td>Yod (י) + Dalet (ד)</td>
+                        </tr>
+                        <tr>
+                            <td class="hebrew-text">רג</td>
+                            <td>Regel (4 letras)</td>
+                            <td>Reh-GEHL</td>
+                            <td>Pie</td>
+                            <td>Resh (ר) + Gimel (ג)</td>
+                        </tr>
+                        <tr>
+                            <td class="hebrew-text">רא</td>
+                            <td>Ra</td>
+                            <td>Rah</td>
+                            <td>Malo/Mala</td>
+                            <td>Resh (ר) + Alef (א)</td>
+                        </tr>
+                        <tr>
+                            <td class="hebrew-text">גן</td>
+                            <td>Gan</td>
+                            <td>Gahn</td>
+                            <td>Jardín</td>
+                            <td>Gimel (ג) + Nun (נ)</td>
+                        </tr>
+                        <tr>
+                            <td class="hebrew-text">שם</td>
+                            <td>Shem</td>
+                            <td>Shem</td>
+                            <td>Nombre</td>
+                            <td>Shin (ש) + Mem (מ)</td>
+                        </tr>
+                        <tr>
+                            <td class="hebrew-text">לב</td>
+                            <td>Lev</td>
+                            <td>Lehv</td>
+                            <td>Corazón</td>
+                            <td>Lamed (ל) + Bet (ב)</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3 style="color: #0066cc; margin-top: 30px; margin-bottom: 15px;">Palabras Comunes de 4 Letras</h3>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Hebreo</th>
+                            <th>Transliteración</th>
+                            <th>Pronunciación</th>
+                            <th>Significado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="hebrew-text">מים</td>
+                            <td>Mayim</td>
+                            <td>Mah-YEEM</td>
+                            <td>Agua</td>
+                        </tr>
+                        <tr>
+                            <td class="hebrew-text">עין</td>
+                            <td>Ayin</td>
+                            <td>AHH-yin</td>
+                            <td>Ojo</td>
+                        </tr>
+                        <tr>
+                            <td class="hebrew-text">פה</td>
+                            <td>Peh</td>
+                            <td>Peh</td>
+                            <td>Boca</td>
+                        </tr>
+                        <tr>
+                            <td class="hebrew-text">טוב</td>
+                            <td>Tov</td>
+                            <td>Tohv</td>
+                            <td>Bueno/Buena</td>
+                        </tr>
+                        <tr>
+                            <td class="hebrew-text">דבר</td>
+                            <td>Davar</td>
+                            <td>Dah-VAHR</td>
+                            <td>Palabra / Cosa</td>
+                        </tr>
+                        <tr>
+                            <td class="hebrew-text">קול</td>
+                            <td>Qol</td>
+                            <td>Kohl</td>
+                            <td>Voz</td>
+                        </tr>
+                        <tr>
+                            <td class="hebrew-text">שלום</td>
+                            <td>Shalom</td>
+                            <td>Shah-LOHM</td>
+                            <td>Paz / Hola</td>
+                        </tr>
+                        <tr>
+                            <td class="hebrew-text">אור</td>
+                            <td>Or</td>
+                            <td>Ohr</td>
+                            <td>Luz</td>
+                        </tr>
+                        <tr>
+                            <td class="hebrew-text">כל</td>
+                            <td>Kol</td>
+                            <td>Kohl</td>
+                            <td>Todo</td>
+                        </tr>
+                        <tr>
+                            <td class="hebrew-text">יום</td>
+                            <td>Yom</td>
+                            <td>Yohm</td>
+                            <td>Día</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="example-box">
+                    <strong>📌 Frases Simples para Practicar:</strong><br>
+                    <span class="hebrew-text">שלום עליכם</span> (Shalom Aleijem) = Paz a ustedes (Saludo común)<br>
+                    <span class="hebrew-text">טוב בוקר</span> (Tov Boker) = Buenos días<br>
+                    <span class="hebrew-text">לילה טוב</span> (Lailah Tov) = Buenas noches
+                </div>
+                
+                <h3 style="color: #0066cc; margin-top: 30px; margin-bottom: 15px;">Ejercicio Final: Lectura Completa</h3>
+                
+                <div class="exercise-box">
+                    <strong>✏️ Ejercicio 6: Lea y Traduzca</strong><br><br>
+                    Lea cada palabra hebrea y escriba su significado:
+                    <div class="form-group" style="margin-top: 15px;">
+                        <p><strong><span class="hebrew-text">יד</span> = </strong> <input type="text" placeholder="Significado"></p>
+                    </div>
+                    <div class="form-group">
+                        <p><strong><span class="hebrew-text">שלום</span> = </strong> <input type="text" placeholder="Significado"></p>
+                    </div>
+                    <div class="form-group">
+                        <p><strong><span class="hebrew-text">מים</span> = </strong> <input type="text" placeholder="Significado"></p>
+                    </div>
+                    <div class="form-group">
+                        <p><strong><span class="hebrew-text">בן</span> = </strong> <input type="text" placeholder="Significado"></p>
+                    </div>
+                    <div class="form-group">
+                        <p><strong><span class="hebrew-text">טוב</span> = </strong> <input type="text" placeholder="Significado"></p>
+                    </div>
+                    <button onclick="toggleAnswerBox('answer6')">Ver Respuestas</button>
+                </div>
+                
+                <div class="answer-box" id="answer6">
+                    <strong>✓ Respuestas Correctas:</strong><br>
+                    1. <span class="hebrew-text">יד</span> = Mano<br>
+                    2. <span class="hebrew-text">שלום</span> = Paz / Hola<br>
+                    3. <span class="hebrew-text">מים</span> = Agua<br>
+                    4. <span class="hebrew-text">בן</span> = Hijo<br>
+                    5. <span class="hebrew-text">טוב</span> = Bueno
+                </div>
+                
+                <div class="tip-box" style="margin-top: 30px; background-color: #e8f5e9; border-left-color: #28a745;">
+                    <strong>🎉 ¡Felicidades!</strong> Ha completado las 6 semanas de estudio del alfabeto hebreo. Ahora puede:<br>
+                    ✓ Reconocer y nombrar todas las 22 consonantes<br>
+                    ✓ Distinguir entre formas impresas y cursivas<br>
+                    ✓ Identificar letras finales<br>
+                    ✓ Pronunciar correctamente sonidos especiales<br>
+                    ✓ Leer palabras hebreas simples<br><br>
+                    <strong>Próximos pasos:</strong> Aprenda el sistema de vocales (nequdot) y explore más vocabulario hebreo.
+                </div>
+            </div>
+        </div>
+        
+        <!-- FOOTER -->
+        <footer>
+            <h3>📚 Recursos Recomendados</h3>
+            
+            <div class="resources">
+                <h3 style="color: #0066cc; margin-top: 20px;">Libros Recomendados</h3>
+                <ul>
+                    <li><strong>"The First Hebrew Primer"</strong> - EKS Publishing. Excelente para principiantes.</li>
+                    <li><strong>"Learn to Read Hebrew in 6 Weeks!"</strong> - Miiko Shaffier. Método mnemotécnico basado en imágenes visuales.</li>
+                    <li><strong>"Aleph Isn't Tough"</strong> - Método visual para aprender el alfabeto.</li>
+                </ul>
+            </div>
+            
+            <div class="resources">
+                <h3 style="color: #0066cc; margin-top: 20px;">Canales de YouTube</h3>
+                <ul>
+                    <li><strong>HebrewPod101</strong> - Lecciones en video progresivas sobre hebreo.</li>
+                    <li><strong>Learn Hebrew with Daniel</strong> - Tutoriales clara sobre pronunciación y gramática.</li>
+                    <li><strong>Benny Lewis - FSI Hebrew Course</strong> - Recursos históricos del Servicio Exterior.</li>
+                </ul>
+            </div>
+            
+            <div class="resources">
+                <h3 style="color: #0066cc; margin-top: 20px;">Aplicaciones Móviles</h3>
+                <ul>
+                    <li><strong>Write It! Hebrew</strong> - App para practicar la escritura de letras hebreas.</li>
+                    <li><strong>Drops</strong> - Juego educativo con vocabulario hebreo.</li>
+                    <li><strong>Duolingo</strong> - Lecciones diarias de hebreo (disponible en algunas regiones).</li>
+                    <li><strong>Busuu</strong> - Comunidad de aprendizaje con hablantes nativos.</li>
+                </ul>
+            </div>
+            
+            <hr style="margin: 20px 0; border: none; border-top: 2px solid #ddd;">
+            <p style="text-align: center; margin-top: 20px; color: #999;">
+                Documento creado con fines educativos. Inspirado en "¡Aprenda a leer Hebreo en 6 semanas!" de Miiko Shaffier.<br>
+                © 2026 | Todos los derechos reservados | Para uso educativo personal
+            </p>
+        </footer>
+    </div>
+    
+    <!-- JAVASCRIPT FUNCTIONALITY -->
+    <script>
+        // Navigation functionality
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class from all links and activities
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                document.querySelectorAll('.activity').forEach(a => a.classList.remove('active'));
+                
+                // Add active class to clicked link and corresponding activity
+                this.classList.add('active');
+                const activityId = this.getAttribute('data-activity');
+                document.getElementById(activityId).classList.add('active');
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            });
+        });
+        
+        // Toggle answer boxes
+        function toggleAnswerBox(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('show');
+        }
+    </script>
+</body>
+</html>
